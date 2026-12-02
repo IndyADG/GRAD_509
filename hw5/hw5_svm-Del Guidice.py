@@ -1,4 +1,6 @@
 import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
 from sklearn import datasets
 from sklearn.model_selection import train_test_split
 from sklearn.svm import SVC
@@ -30,7 +32,13 @@ print("Scikit-learn feature std dev (no Virginica)=", irisdf_novirg.iloc[:, :4].
 # Assumption #2: species values in provided data align with target names in sklearn iris dataset; saving for output
 species_names = iris.target_names[:2].tolist()  # [0: 'setosa', 1: 'versicolor']
 
-# Assumption #3: All four features share the same unit (cm), say "standardized", and resulted in 100% accuracy without
+# Assumption #3: from pairwise relationships between features, we get a sense this data is likely linearly separable
+data['species_name'] = iris.target_names[data['species']]
+sns.pairplot(data, vars=data_features.columns, hue='species_name', kind="scatter")
+plt.suptitle('Pairwise Feature Relationships between Setosa and Versicolor')
+plt.show()
+
+# Assumption #4: All four features share the same unit (cm), say "standardized", and resulted in 100% accuracy without
 # further scaling, so not utilizing Scikit-learn's StandardScaler
 
 ### Implement SVM algorithm ###
@@ -39,12 +47,13 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
 
+# Use linear kernel, given our pairplot findings above
 svm_model = SVC(kernel="linear")
 svm_model.fit(X_train, y_train)
 y_pred = svm_model.predict(X_test)
 
 print(f"\nTraining Accuracy: {svm_model.score(X_train, y_train):.1%}")
-print(f"\nTest Accuracy:     {svm_model.score(X_test, y_test):.1%}")
+print(f"Test Accuracy:     {svm_model.score(X_test, y_test):.1%}")
 
 print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
 print("\nClassification Report:\n", classification_report(y_test, y_pred, target_names=species_names))
