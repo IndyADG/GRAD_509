@@ -28,14 +28,13 @@ print("Scikit-learn feature means (no Virginica)=", irisdf_novirg.iloc[:, :4].me
 print("Scikit-learn feature std dev (no Virginica)=", irisdf_novirg.iloc[:, :4].std(axis=0))
 
 # Assumption #2: species values in provided data align with target names in sklearn iris dataset; saving for output
-#data['species_name'] = iris.target_names[data.species]
 species_names = iris.target_names[:2].tolist()  # [0: 'setosa', 1: 'versicolor']
 
-# Assumption #3: All four features share the same unit (cm), say "standardized", and yielded 100% accuracy
-# unscaled, so not utilizing Scikit-learn's StandardScaler
+# Assumption #3: All four features share the same unit (cm), say "standardized", and resulted in 100% accuracy without
+# further scaling, so not utilizing Scikit-learn's StandardScaler
 
 ### Implement SVM algorithm ###
-# Create stratified (i.e., even label represenation) train/test split (80 train; 20 test)
+# Create stratified (i.e., even label representation) train/test split (80 train; 20 test)
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
@@ -49,5 +48,3 @@ print(f"\nTest Accuracy:     {svm_model.score(X_test, y_test):.1%}")
 
 print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
 print("\nClassification Report:\n", classification_report(y_test, y_pred, target_names=species_names))
-
-print("Support vectors per class:", svm_model.n_support_)
