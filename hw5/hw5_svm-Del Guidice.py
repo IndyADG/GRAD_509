@@ -52,9 +52,14 @@ svm_model = SVC(kernel="linear")
 svm_model.fit(X_train, y_train)
 y_pred = svm_model.predict(X_test)
 
+### Report SVM results ###
 print(f"\nTraining Accuracy: {svm_model.score(X_train, y_train):.1%}")
 print(f"Test Accuracy:     {svm_model.score(X_test, y_test):.1%}")
 
 print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
 print("\nClassification Report:\n", classification_report(y_test, y_pred, target_names=species_names))
 
+### How to predict species for a new iris sample ###
+new_plant = [[5.1, 3.5, 1.4, 0.2]]  # a hypothetical iris sample w/ sepal length, sepal width, petal length, petal width
+pred_species = svm_model.predict(new_plant)[0]
+print(f"\nPredicted species for {new_plant[0]}: {species_names[pred_species]}")
