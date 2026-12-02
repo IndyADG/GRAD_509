@@ -56,7 +56,15 @@ y_pred = svm_model.predict(X_test)
 print(f"\nTraining Accuracy: {svm_model.score(X_train, y_train):.1%}")
 print(f"Test Accuracy:     {svm_model.score(X_test, y_test):.1%}")
 
-print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
+# wanted a more descriptive confusion matrix so wrapped in DataFrame
+confusion_matrix = confusion_matrix(y_test, y_pred)
+confusion_matrix_w_headers = pd.DataFrame(
+    confusion_matrix,
+    index=[f"Actual {name}" for name in species_names],
+    columns=[f"Predicted {name}" for name in species_names]
+)
+print("\nConfusion Matrix:\n", confusion_matrix_w_headers)
+
 print("\nClassification Report:\n", classification_report(y_test, y_pred, target_names=species_names))
 
 ### How to predict species for a new iris sample ###
