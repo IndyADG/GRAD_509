@@ -1,4 +1,4 @@
-### Problem 1 ###
+### GRAD509 Hw 7 Problem 1 ###
 # Complete a handwritten digit recognition task for MNIST dataset (i.e. multi-class classification task with
 # 10 classes), using a fully-connected neural network (FCNN).
 
