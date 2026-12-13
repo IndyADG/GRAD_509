@@ -21,6 +21,7 @@ print("Provided data feature std dev=", data_features.std(axis=0))
 
 # Create DataFrame of just setosa & versicolor data from the sklearn iris dataset
 iris = datasets.load_iris()
+
 irisdf: pd.DataFrame = pd.DataFrame(data=iris.data, columns=iris.feature_names)
 irisdf['species'] = iris.target_names[iris.target]
 irisdf_novirg = irisdf[irisdf.species != 'virginica']
@@ -57,13 +58,13 @@ print(f"\nTraining Accuracy: {svm_model.score(X_train, y_train):.1%}")
 print(f"Test Accuracy:     {svm_model.score(X_test, y_test):.1%}")
 
 # wanted a more descriptive confusion matrix so wrapped in DataFrame
-confusion_matrix = confusion_matrix(y_test, y_pred)
-confusion_matrix_w_headers = pd.DataFrame(
-    confusion_matrix,
+confusion_mtrx = confusion_matrix(y_test, y_pred)
+confusion_mtrx_w_headers = pd.DataFrame(
+    confusion_mtrx,
     index=[f"Actual {name}" for name in species_names],
     columns=[f"Predicted {name}" for name in species_names]
 )
-print("\nConfusion Matrix:\n", confusion_matrix_w_headers)
+print("\nConfusion Matrix:\n", confusion_mtrx_w_headers)
 
 print("\nClassification Report:\n", classification_report(y_test, y_pred, target_names=species_names))
 
