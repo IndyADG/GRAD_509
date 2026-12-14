@@ -26,20 +26,15 @@ model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=
 
 # Stop training when validation loss doesn't meaningfully improve for specified # of epochs
 early_stop = callbacks.EarlyStopping(
-    monitor="val_loss",
-    min_delta=1e-4,
-    patience=4,
-    restore_best_weights=True
+    monitor="val_loss", min_delta=1e-4,
+    patience=4, restore_best_weights=True
 )
 
 history = model.fit(
-    train_images,
-    train_labels,
-    epochs=20,
-    callbacks=[early_stop],
+    train_images, train_labels,
+    epochs=20, callbacks=[early_stop],
     validation_split=0.1
 )
 
 plot_history(history)
-
 evaluate_model(model, test_images, test_labels)
