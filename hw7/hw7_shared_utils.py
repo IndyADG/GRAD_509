@@ -4,6 +4,7 @@ from sklearn.metrics import ConfusionMatrixDisplay
 
 # evaluate model on unseen test data
 def evaluate_model(model, test_images, test_labels):
+    model.summary()
     test_loss, test_acc = model.evaluate(test_images, test_labels, verbose=0)
     print(f"\nTest Accuracy: {test_acc:.4f} \nTest Loss: {test_loss:.4f}")
 
