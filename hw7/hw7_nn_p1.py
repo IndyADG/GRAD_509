@@ -38,3 +38,4 @@ history = model.fit(
 
 plot_history(history)
 evaluate_model(model, test_images, test_labels)
+
