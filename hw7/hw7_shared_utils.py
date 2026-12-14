@@ -34,3 +34,4 @@ def confusion_mtrx_display(test_labels, predict_labels, title):
     )
     plt.title(title)
     plt.show()
+
