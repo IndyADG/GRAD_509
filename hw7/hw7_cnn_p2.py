@@ -3,7 +3,6 @@
 # convolutional neural network (CNN) with two convolutional layers and two max-pooling layers.
 
 import tensorflow as tf
-from sklearn.metrics import confusion_matrix
 from tensorflow.keras import datasets, layers, callbacks
 from functools import partial
 from hw7_shared_utils import evaluate_model, plot_history, confusion_mtrx_display
