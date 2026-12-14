@@ -26,11 +26,11 @@ def plot_history(history, title="Training and Validation History"):
     plt.show()
 
 
-def confusion_mtrx_display(test_labels, predict_labels, title):
+def confusion_mtrx_display(test_labels, predict_labels, title, display_labels=None):
     ConfusionMatrixDisplay.from_predictions(
         test_labels,
         predict_labels,
-        display_labels=range(10),
+        display_labels=display_labels,
         cmap="Blues"
     )
     plt.title(title)

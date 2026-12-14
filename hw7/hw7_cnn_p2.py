@@ -45,7 +45,7 @@ evaluate_model(model, test_images, test_labels)
 
 # Convert predicted class probabilities into discrete digit labels 0-9 for confusion matrix
 predict_labels = tf.argmax(model.predict(test_images, verbose=0), axis=1)
-confusion_mtrx_display(test_labels, predict_labels, "MNIST CNN Confusion Matrix")
+confusion_mtrx_display(test_labels, predict_labels, "MNIST CNN Confusion Matrix", range(10))
 
 
 

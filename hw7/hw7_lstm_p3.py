@@ -6,6 +6,8 @@
 import tensorflow as tf
 from tensorflow.keras import datasets
 
+from hw7.hw7_shared_utils import plot_history, evaluate_model, confusion_mtrx_display
+
 max_review_length = 350
 vocab_count_limit = 15000
 
@@ -29,28 +31,16 @@ model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy']
 
 history = model.fit(x_train, y_train, epochs=5, validation_split=0.2)
 
-# plot training and validation history
-import matplotlib.pyplot as plt
-import pandas as pd
+plot_history(history)
+evaluate_model(model, x_test, y_test)
 
-df = pd.DataFrame(history.history)
-# adjust the index to be 1-based for Epoch ticks
-df.index = df.index + 1
-df.plot(
-    figsize=(8, 5), style=['r--', 'r--.', 'b-', 'b-*'],
-    grid=True, xlabel="Epoch", xticks=df.index)
-plt.show()
+# Convert predicted probabilities to binary predictions for confusion matrix display
+predictions = model.predict(x_test, batch_size=256, verbose=0).flatten()
+pos_preds = (predictions >= 0.5).astype(int)
 
-# evaluate on unseen test data
-test_loss, test_acc = model.evaluate(x_test, y_test, verbose=0)
-print(f"\nTest Accuracy: {test_acc:.4f} \nTest Loss: {test_loss:.4f}")
-
-from sklearn.metrics import classification_report, confusion_matrix
-
-all_probs = model.predict(x_test, batch_size=256, verbose=0).flatten()
-all_preds = (all_probs >= 0.5).astype(int)
-
-print("Confusion Matrix:")
-print(confusion_matrix(y_test, all_preds))
-print("\nClassification Report:")
-print(classification_report(y_test, all_preds, target_names=["Negative", "Positive"]))
+confusion_mtrx_display(
+    y_test,
+    pos_preds,
+    title="Problem 3: IMDB LSTM Confusion Matrix",
+    display_labels=["Negative", "Positive"]
+)
