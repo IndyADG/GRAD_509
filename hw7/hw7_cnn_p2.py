@@ -3,9 +3,10 @@
 # convolutional neural network (CNN) with two convolutional layers and two max-pooling layers.
 
 import tensorflow as tf
+from sklearn.metrics import confusion_matrix
 from tensorflow.keras import datasets, layers, callbacks
 from functools import partial
-from hw7_shared_utils import evaluate_model, plot_history
+from hw7_shared_utils import evaluate_model, plot_history, confusion_mtrx_display
 
 (train_images, train_labels), (test_images, test_labels) = datasets.mnist.load_data()
 tf.random.set_seed(42)
@@ -42,5 +43,10 @@ history = model.fit(
 
 plot_history(history)
 evaluate_model(model, test_images, test_labels)
+
+# Convert predicted class probabilities into discrete digit labels 0-9 for confusion matrix
+predict_labels = tf.argmax(model.predict(test_images, verbose=0), axis=1)
+confusion_mtrx_display(test_labels, predict_labels, "MNIST CNN Confusion Matrix")
+
 
 

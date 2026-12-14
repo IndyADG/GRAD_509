@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import pandas as pd
+from sklearn.metrics import ConfusionMatrixDisplay
 
 # evaluate model on unseen test data
 def evaluate_model(model, test_images, test_labels):
@@ -8,8 +9,8 @@ def evaluate_model(model, test_images, test_labels):
 
 # plot training and validation history
 def plot_history(history, title="Training and Validation History"):
+    plt.clf()
     metrics = ["loss", "accuracy", "val_loss", "val_accuracy"]
-    #df = pd.DataFrame({k: history.history[k] for k in metrics if k in history.history})
     df = pd.DataFrame(history.history)
     df.index = df.index + 1
 
@@ -23,3 +24,13 @@ def plot_history(history, title="Training and Validation History"):
     )
     plt.show()
 
+
+def confusion_mtrx_display(test_labels, predict_labels, title):
+    ConfusionMatrixDisplay.from_predictions(
+        test_labels,
+        predict_labels,
+        display_labels=range(10),
+        cmap="Blues"
+    )
+    plt.title(title)
+    plt.show()
