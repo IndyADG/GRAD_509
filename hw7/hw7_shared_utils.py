@@ -22,3 +22,4 @@ def plot_history(history, title="Training and Validation History"):
         title=title,
     )
     plt.show()
+
